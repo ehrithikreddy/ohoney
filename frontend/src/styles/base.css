@@ -164,3 +164,6 @@ a:hover { text-decoration-thickness: 2px; }
 .page-head .lede { max-width: 52ch; }
 .section-spacer { height: var(--section); }
 .state-page { display: grid; gap: var(--space-4); justify-items: start; padding-block: var(--space-9) var(--section); }
+.btn { border-radius: 100px; transition: transform var(--dur-base) var(--ease-out), background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out); }
+.btn:hover { transform: translateY(-2px); }
+@media (prefers-reduced-motion: reduce) { .btn:hover { transform: none; } }

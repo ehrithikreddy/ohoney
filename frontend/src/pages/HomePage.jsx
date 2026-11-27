@@ -4,7 +4,6 @@ import { formatINR } from '@ohoney/shared/pricing.js'
 import { site } from '../content/site.js'
 import Seo from '../seo/Seo.jsx'
 import { organizationSchema } from '../seo/schema.js'
-import HoneyVessel from '../components/HoneyVessel.jsx'
 import ProductArt from '../components/ProductArt.jsx'
 import AddToCartButton from '../components/AddToCartButton.jsx'
 import './HomePage.css'
@@ -19,56 +18,52 @@ export default function HomePage() {
 
       <section className="hero" aria-labelledby="hero-title">
         <div className="hero__text">
-          <h1 id="hero-title">Raw honey from three corners of South India</h1>
+          <p className="hero__eyebrow">A LITTLE WILD. A LOT WONDERFUL.</p>
+          <h1 id="hero-title">A little more <em>golden.</em></h1>
           <p className="lede">
-            Wildflower from the Nilgiris, eucalyptus from around Mysore and forest honey from the
-            Western Ghats. Packed in small batches and delivered across India.
+            Meet raw honey with a sense of place. Three distinctive flavours from South India, made for slowing down and savouring the everyday.
           </p>
           <div className="hero__actions">
             <Link to="/shop" className="btn btn--primary">Shop honey</Link>
             <Link to="/about" className="link-quiet">Read our story</Link>
           </div>
           <p className="hero__note muted">
-            Pay in cash on delivery. Free delivery from {formatINR(SHIPPING.freeFrom)}.
+            A little sweetness, delivered. Free delivery from {formatINR(SHIPPING.freeFrom)}.
           </p>
         </div>
 
-        <div className="hero__panel on-dark">
-          <ul role="list" className="flight" aria-label="Our honeys, lightest to darkest">
-            {singles.map((p, i) => (
-              <li key={p.sku}>
-                <Link to={`/shop/${p.slug}`} className="flight__item">
-                  <HoneyVessel colour={p.colour} pour delay={200 + i * 220} />
-                  <span className="flight__name">{p.name.replace(' Honey', '')}</span>
-                  <span className="flight__region">{p.region}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
+        <div className="hero__panel">
+          <img src="/images/honey-editorial.jpg" alt="Golden honey dripping from a wooden dipper into a jar" fetchPriority="high" />
+          <span className="hero__seal" aria-hidden="true">SLOW DOWN<br />&amp; SAVOUR<br />✳</span>
+          <span className="hero__caption">A taste of the good stuff <span>↗</span></span>
         </div>
       </section>
+
+      <div className="honey-ribbon" aria-hidden="true"><div>FROM FLOWER TO SPOON ✳ RAW HONEY ✳ A LITTLE EVERYDAY JOY ✳ FROM FLOWER TO SPOON ✳ RAW HONEY ✳ A LITTLE EVERYDAY JOY ✳</div></div>
 
       <section className="section" aria-labelledby="range-title">
         <div className="container">
           <header className="range-head">
-            <h2 id="range-title">Each honey tastes of where it was made</h2>
+            <div><p className="section-kicker">THE HONEY COLLECTION / 01—03</p><h2 id="range-title">Different flowers.<br /><em>Different magic.</em></h2></div>
             <p className="muted">
               Honey takes its colour and flavour from the flowers the bees visit. Lighter honeys tend
               to be mild and floral; darker ones are usually stronger.
             </p>
           </header>
+          <p className="range-photo-note muted">Photography is illustrative; actual packaging may differ.</p>
 
           <ol role="list" className="range">
-            {singles.map((p) => (
+            {singles.map((p, i) => (
               <li key={p.sku} className="range__row">
                 <Link to={`/shop/${p.slug}`} className="range__art" tabIndex={-1} aria-hidden="true">
                   <ProductArt product={p} decorative />
+                  <span className="range__number">0{i + 1} / 03</span>
                 </Link>
                 <div className="range__body">
                   <p className="range__origin muted">{p.origin}</p>
                   <h3 className="range__name"><Link to={`/shop/${p.slug}`}>{p.name}</Link></h3>
                   <p className="range__character">{p.character}</p>
-                  <p className="range__desc">{p.description}</p>
+                  <p className="range__desc">{p.summary}</p>
                   <p className="range__price">
                     <strong>{formatINR(p.price)}</strong> <span className="muted">for {p.size}</span>
                   </p>
@@ -82,6 +77,14 @@ export default function HomePage() {
               </li>
             ))}
           </ol>
+        </div>
+      </section>
+
+      <section className="origin-strip" aria-label="Discover the range">
+        <div className="container origin-strip__inner">
+          <span className="origin-strip__mark" aria-hidden="true">✳</span>
+          <p>Three places. Three personalities.<br /><em>One beautiful little ritual.</em></p>
+          <Link to="/about" className="link-quiet">Get to know us <span aria-hidden="true">↗</span></Link>
         </div>
       </section>
 
@@ -104,6 +107,21 @@ export default function HomePage() {
         </section>
       )}
 
+      <section className="film-section" aria-labelledby="film-title">
+        <div className="container film-section__inner">
+          <div className="film-section__copy">
+            <p className="section-kicker">A MOMENT FOR THE GOOD STUFF</p>
+            <h2 id="film-title">Take the <em>slow pour.</em></h2>
+            <p>Some things are better unhurried. Take a moment to watch honey do what honey does best.</p>
+            <Link to="/shop" className="link-quiet">Find your favourite honey →</Link>
+          </div>
+          <video className="film-section__video" controls playsInline preload="none" poster="/images/honey-editorial.jpg" aria-label="Stock footage of honey dripping into a jar">
+            <source src="/video/honey-pour.mp4" type="video/mp4" />
+            Your browser does not support video.
+          </video>
+        </div>
+      </section>
+
       <section className="section" aria-labelledby="how-title">
         <div className="container">
           <h2 id="how-title" className="how-title">How ordering works</h2>
@@ -114,7 +132,7 @@ export default function HomePage() {
             </li>
             <li>
               <h3>Place your order</h3>
-              <p className="muted">No card needed. You pay in cash when your honey arrives.</p>
+              <p className="muted">Choose your available payment method at checkout.</p>
             </li>
             <li>
               <h3>We confirm and deliver</h3>

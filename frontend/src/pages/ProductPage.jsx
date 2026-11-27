@@ -47,7 +47,7 @@ function ProductView({ product }) {
         <div className="pdp">
           <div className="pdp__media">
             <ProductArt product={product} variant="hero" priority />
-            {!product.images?.length && <p className="pdp__media-note muted">Illustration of the honey’s colour.</p>}
+            <p className="pdp__media-note muted">{product.images?.[0]?.illustrative ? 'Illustrative photograph; actual packaging may differ.' : !product.images?.length ? 'Illustration of the honey’s colour.' : null}</p>
           </div>
 
           <div className="pdp__info">

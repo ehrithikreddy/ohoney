@@ -119,3 +119,7 @@
 .mobile-menu__contact { margin-top: auto; line-height: 2; }
 
 html:has(dialog[open]) { overflow: hidden; }
+.site-header { background: rgb(251 247 238 / .92); }
+.wordmark { font-size: 2rem; letter-spacing: -.06em; }
+.site-nav a { font-size: .95rem; }
+.cart-button { border-radius: 100px; padding-inline: 1rem; }

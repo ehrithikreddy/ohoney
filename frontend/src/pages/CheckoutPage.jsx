@@ -146,7 +146,7 @@ export default function CheckoutPage() {
 
         <form className="checkout__form" onSubmit={onSubmit} noValidate aria-describedby="checkout-intro">
           <p id="checkout-intro" className="muted">
-            We deliver across India. You pay in cash when your order arrives. All fields are required unless marked optional.
+            We deliver across India. Choose your payment method below. All fields are required unless marked optional.
           </p>
 
           <ErrorSummary ref={summaryRef} form="checkout" errors={errors} labels={LABELS} />

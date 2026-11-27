@@ -37,7 +37,7 @@ export const products = [
       'Bees forage across mixed wildflower meadows in the Nilgiri Hills. The honey is light and golden, with delicate floral notes and a smooth finish.',
     uses: ['Spread on toast', 'Stirred into tea', 'Drizzled over yoghurt'],
     colour: { light: '#FADB8E', base: '#F0B444', deep: '#C98A1F' },
-    images: [],
+    images: [{ src: '/images/wildflower.jpg', alt: 'Illustrative photograph of a jar of honey with a wooden dipper', width: 1000, height: 1500, illustrative: true }],
   },
   {
     sku: 'OH-EU-300',
@@ -56,7 +56,7 @@ export const products = [
       'Collected from apiaries near eucalyptus plantations around Mysore. A deeper amber honey with a distinctive, slightly herbal aroma.',
     uses: ['In hot drinks', 'Whisked into dressings', 'With cheese'],
     colour: { light: '#F2B65A', base: '#D07F22', deep: '#94500E' },
-    images: [],
+    images: [{ src: '/images/eucalyptus.jpg', alt: 'Illustrative photograph of honey in a jar surrounded by greenery', width: 1000, height: 1500, illustrative: true }],
   },
   {
     sku: 'OH-FO-250',
@@ -75,7 +75,7 @@ export const products = [
       'From the forests of the Western Ghats, where bees gather nectar from wild forest trees. That gives this honey its dark amber colour and a bold, earthy taste.',
     uses: ['In marinades and glazes', 'Baked into breads', 'Wherever honey should stand out'],
     colour: { light: '#B86D22', base: '#743A12', deep: '#3D1C07' },
-    images: [],
+    images: [{ src: '/images/forest.jpg', alt: 'Illustrative photograph of a jar of honey and wooden dipper', width: 1000, height: 1500, illustrative: true }],
   },
   {
     sku: 'OH-SM-300',
@@ -94,7 +94,7 @@ export const products = [
       'Three 100 g jars of Wildflower, Eucalyptus and Forest honey, packed in a gift box. Taste them side by side to find a favourite, or give them to someone who likes honey.',
     uses: ['A tasting flight', 'A gift', 'Travel-sized jars'],
     colour: null, // rendered as the three honeys together
-    images: [],
+    images: [{ src: '/images/sampler.jpg', alt: 'Illustrative photograph of honey jars on a wooden tray', width: 1000, height: 667, illustrative: true }],
   },
 ]
 

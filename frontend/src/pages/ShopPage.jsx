@@ -14,14 +14,16 @@ export default function ShopPage() {
         path="/shop"
         description="Wildflower, Eucalyptus and Forest honey, and a sampler of all three. Raw honey from South India, delivered across India. Pay on delivery."
       />
-      <div className="container page-head">
-        <h1>Shop honey</h1>
+      <div className="container page-head shop-intro">
+        <p className="section-kicker">THE OHONEY COLLECTION</p>
+        <h1>A jar for <em>every mood.</em></h1>
         <p className="lede">
           Three honeys from three places, lightest to darkest, and a box with all of them. Free delivery from {formatINR(SHIPPING.freeFrom)}. Pay on delivery.
         </p>
       </div>
 
       <div className="container">
+        <p className="shop-photo-note muted">Product photographs are illustrative; actual packaging may differ.</p>
         <ul role="list" className="shop-grid">
           {products.map((p, i) => (
             <li key={p.sku} className="shop-card">

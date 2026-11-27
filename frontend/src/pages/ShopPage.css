@@ -12,3 +12,16 @@
 .shop-card__art:hover + .shop-card__body .shop-card__name a { text-decoration: underline; text-decoration-color: var(--c-gold); }
 .shop-card__price { margin-top: var(--space-2); font-size: var(--step-1); }
 .shop-card__price strong { font-weight: 600; }
+
+.shop-photo-note { font-size: .875rem; margin-bottom: 1.5rem; }
+.shop-card__art { overflow: hidden; border-radius: var(--radius-md); }
+.shop-card__art .product-art { transition: transform .6s var(--ease-out); }
+.shop-card__art:hover .product-art { transform: scale(1.035); }
+@media (prefers-reduced-motion: reduce) { .shop-card__art .product-art { transition: none; } }
+.shop-intro { padding-block: clamp(4rem, 7vw, 7rem) 3rem; }
+.shop-intro .section-kicker { color: #805316; font-size: .75rem; font-weight: 700; letter-spacing: .17em; margin-bottom: 1.25rem; }
+.shop-intro h1 { font-size: clamp(3.5rem, 7vw, 6.5rem); letter-spacing: -.055em; line-height: .95; }
+.shop-intro h1 em { color: #a46014; font-weight: 400; }
+.shop-card__art { border-radius: 10px; }
+.shop-card__name { font-size: clamp(1.4rem, 2vw, 1.8rem); }
+.shop-card .btn { border-radius: 100px; }
