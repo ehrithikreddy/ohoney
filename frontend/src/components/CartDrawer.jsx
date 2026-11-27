@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { amountToFreeShipping, formatINR } from '@ohoney/shared/pricing.js'
+import { SHIPPING } from '@ohoney/shared/catalog.js'
 import { useCart } from '../context/cart-context.js'
 import Icon from './Icon.jsx'
 import ProductArt from './ProductArt.jsx'
@@ -72,9 +73,10 @@ export default function CartDrawer() {
                 <div><dt>Delivery</dt><dd>{totals.shipping === 0 ? 'Free' : formatINR(totals.shipping)}</dd></div>
                 <div className="drawer__total"><dt>Total</dt><dd>{formatINR(totals.total)}</dd></div>
               </dl>
-              {toFree > 0 && totals.subtotal > 0 && (
-                <p className="drawer__hint">Add {formatINR(toFree)} more for free delivery.</p>
-              )}
+              {totals.subtotal > 0 && <div className="drawer__shipping">
+                <p className="drawer__hint">{toFree > 0 ? <>Add {formatINR(toFree)} more for free delivery.</> : 'Your delivery is free.'}</p>
+                <progress max={100} value={Math.min(100, Math.round(totals.subtotal / SHIPPING.freeFrom * 100))} aria-label="Progress towards free delivery" aria-valuetext={toFree > 0 ? `${formatINR(toFree)} more for free delivery` : 'Free delivery reached'} />
+              </div>}
               <button
                 type="button"
                 className="btn btn--primary btn--block"

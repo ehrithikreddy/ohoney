@@ -76,3 +76,9 @@
 .drawer__hint { margin-block: var(--space-2) 0; font-size: var(--step--1); }
 .drawer__footer .btn { margin-top: var(--space-4); }
 .drawer__note { margin-top: var(--space-3); font-size: var(--step--1); text-align: center; }
+.drawer__shipping { margin-top: var(--space-4); }
+.drawer__shipping .drawer__hint { margin: 0 0 .4rem; }
+.drawer__shipping progress { display: block; width: 100%; height: .4rem; border: 0; border-radius: 1rem; overflow: hidden; background: #dfcfb0; color: #a6600a; }
+.drawer__shipping progress::-webkit-progress-bar { background: #dfcfb0; }
+.drawer__shipping progress::-webkit-progress-value { background: #a6600a; border-radius: 1rem; }
+.drawer__shipping progress::-moz-progress-bar { background: #a6600a; border-radius: 1rem; }

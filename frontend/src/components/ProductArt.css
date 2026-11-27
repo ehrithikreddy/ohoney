@@ -13,7 +13,7 @@
 .product-art--card { aspect-ratio: 4 / 5; }
 .product-art--hero { aspect-ratio: 1 / 1; }
 .product-art--thumb { aspect-ratio: 1 / 1; border-radius: var(--radius-sm); }
-.product-art--photo { object-fit: cover; background: var(--c-paper-deep); }
+.product-art--photo { height: auto; object-fit: cover; background: var(--c-paper-deep); }
 
 .product-art__vessels {
   display: flex;

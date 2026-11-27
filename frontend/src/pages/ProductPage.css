@@ -46,3 +46,10 @@
 .pdp-others__item > span { display: grid; }
 .pdp-others__name { font-weight: 600; }
 .pdp-others__item:hover .pdp-others__name { text-decoration: underline; text-decoration-color: var(--c-gold); text-decoration-thickness: 2px; }
+.pdp__media .product-art { border-radius: 12px; }
+.pdp__info h1 { letter-spacing: -.045em; }
+.pdp__assurances { padding: 1.25rem; border: 0; border-radius: 10px; background: #f2e9d6; gap: .5rem; }
+.pdp__facts > div { padding-block: 1rem 0; }
+.pdp-others__item { padding: .75rem; border: 1px solid var(--c-line); border-radius: 10px; background: var(--c-paper); transition: transform var(--dur-base) var(--ease-out); }
+.pdp-others__item:hover { transform: translateY(-3px); }
+@media (prefers-reduced-motion: reduce) { .pdp-others__item { transition: none; } .pdp-others__item:hover { transform: none; } }

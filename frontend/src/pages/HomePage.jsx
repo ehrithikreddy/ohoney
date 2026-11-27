@@ -80,6 +80,26 @@ export default function HomePage() {
         </div>
       </section>
 
+      <section className="taste-guide" aria-labelledby="taste-title">
+        <div className="container taste-guide__inner">
+          <div className="taste-guide__intro">
+            <p className="section-kicker">FIND YOUR FAVOURITE</p>
+            <h2 id="taste-title">A little guide to <em>your kind of honey.</em></h2>
+            <p>From delicate and floral to deep and earthy, there’s a spoonful for every kind of day.</p>
+            <Link to="/shop" className="link-quiet">Explore the collection ↗</Link>
+          </div>
+          <ol className="taste-guide__list" role="list">
+            {singles.map((p, i) => (
+              <li key={p.sku}>
+                <span className="taste-guide__swatch" style={{ backgroundColor: p.colour.base }} aria-hidden="true" />
+                <div><span className="taste-guide__index">0{i + 1} / {p.region}</span><h3><Link to={`/shop/${p.slug}`}>{p.name}</Link></h3><p>{p.character} · {p.size}</p></div>
+                <Link className="taste-guide__arrow" to={`/shop/${p.slug}`} aria-label={`Explore ${p.name}`}>↗</Link>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
       <section className="origin-strip" aria-label="Discover the range">
         <div className="container origin-strip__inner">
           <span className="origin-strip__mark" aria-hidden="true">✳</span>
@@ -139,6 +159,17 @@ export default function HomePage() {
               <p className="muted">We call or WhatsApp you to confirm, then deliver within {site.deliveryTime}.</p>
             </li>
           </ol>
+        </div>
+      </section>
+
+      <section className="home-faq" aria-labelledby="home-faq-title">
+        <div className="container home-faq__inner">
+          <div><p className="section-kicker">THE LITTLE DETAILS</p><h2 id="home-faq-title">Good to <em>know.</em></h2><p>Everything you need to feel good about your next spoonful.</p><Link to="/faq" className="link-quiet">All questions ↗</Link></div>
+          <div className="home-faq__questions">
+            <details><summary>How much is delivery?</summary><p>Delivery is free on orders of {formatINR(SHIPPING.freeFrom)} or more. Below that, delivery costs {formatINR(SHIPPING.flatFee)}.</p></details>
+            <details><summary>Why has my honey crystallised?</summary><p>Raw honey can crystallise naturally over time. Stand the closed jar in warm water to soften it.</p></details>
+            <details><summary>How long will my order take?</summary><p>Most orders arrive within {site.deliveryTime} after confirmation. We’ll contact you to confirm before dispatch.</p></details>
+          </div>
         </div>
       </section>
 
