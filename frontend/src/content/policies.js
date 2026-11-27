@@ -85,6 +85,7 @@ export const policies = {
         body: [
           ['When you order: your name, email address, mobile number, delivery address, any delivery notes, and what you ordered.'],
           ['When you send an enquiry: your name, email address, phone number if you give it, and your message. For wholesale enquiries, also your business name, city and expected volume.'],
+          ['The shop assistant answers common questions in your browser. Its messages are not sent to us and disappear when you refresh the page.'],
           ['Our server records technical information such as IP addresses for security and to prevent abuse. We don’t use advertising or analytics cookies.'],
           ['Your cart is stored in your own browser (local storage) so it is still there when you come back. It isn’t sent to us until you place an order.'],
         ],

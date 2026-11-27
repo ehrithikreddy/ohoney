@@ -5,6 +5,7 @@ import Header from './Header.jsx'
 import Footer from './Footer.jsx'
 import CartDrawer from './CartDrawer.jsx'
 import WhatsAppLink from './WhatsAppLink.jsx'
+import ShopAssistant from './ShopAssistant.jsx'
 
 export default function Layout() {
   const { announcement } = useCart()
@@ -35,6 +36,7 @@ export default function Layout() {
       <Footer />
       <CartDrawer />
       <WhatsAppLink />
+      <ShopAssistant />
       <div className="visually-hidden" role="status" aria-live="polite">{announcement}</div>
     </>
   )
